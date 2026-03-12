@@ -1,0 +1,31 @@
+title,content
+Use multi-stage builds,Split your Dockerfile into build and runtime stages to dramatically reduce final image size.
+Leverage build cache,Order Dockerfile instructions from least to most frequently changing to maximize layer caching.
+Use .dockerignore,Add a .dockerignore file to exclude unnecessary files from the build context and speed up builds.
+Pin base image versions,Always use specific image tags instead of latest to ensure reproducible builds.
+One process per container,Run a single process per container to simplify logging monitoring and lifecycle management.
+Use COPY instead of ADD,Prefer COPY over ADD unless you specifically need tar extraction or URL fetching.
+Run as non-root user,Add a USER directive to avoid running containers as root for better security.
+Use health checks,Define HEALTHCHECK in your Dockerfile so Docker can monitor container health automatically.
+Minimize layer count,Combine related RUN commands with && to reduce the number of image layers.
+Clean up in the same layer,Remove temporary files and caches in the same RUN instruction to keep layers small.
+Use alpine images carefully,Alpine images are small but may cause compatibility issues with glibc-dependent applications.
+Scan images for vulnerabilities,Use docker scout or trivy to regularly scan your images for known security issues.
+Use docker compose watch,Enable file watching with docker compose watch for automatic rebuilds during development.
+Label your images,Add LABEL instructions with maintainer version and description metadata to your images.
+Use named volumes for data,Prefer named volumes over bind mounts for persistent data in production environments.
+Set memory limits,Use --memory and --memory-swap flags to prevent containers from consuming all host resources.
+Use networks for isolation,Create custom Docker networks to isolate communication between groups of containers.
+Prefer ENTRYPOINT over CMD,Use ENTRYPOINT for the main executable and CMD for default arguments that users can override.
+Keep images small,Start from slim or distroless base images and only install what your application actually needs.
+Use environment variables,Pass configuration via environment variables instead of hardcoding values in images.
+Tag images semantically,Use semantic versioning for image tags to track releases and enable easy rollbacks.
+Log to stdout,Write application logs to stdout and stderr so Docker can capture and forward them properly.
+Use tmpfs for temporary data,Mount tmpfs volumes for temporary files that dont need to persist after container stops.
+Avoid storing secrets in images,Never bake passwords or API keys into image layers as they can be extracted from history.
+Use docker init,Run docker init to generate Dockerfile and compose.yaml scaffolding for your project automatically.
+Prune unused resources,Run docker system prune regularly to reclaim disk space from unused images containers and volumes.
+Use build arguments,Pass build-time variables with ARG to customize image builds without changing the Dockerfile.
+Set restart policies,Configure restart policies like unless-stopped to automatically recover from container failures.
+Use read-only filesystems,Mount container filesystems as read-only with --read-only to prevent unauthorized modifications.
+Cache package manager files,Mount package manager caches with --mount=type=cache in RUN instructions to speed up rebuilds.
